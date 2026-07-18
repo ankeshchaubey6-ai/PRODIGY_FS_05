@@ -1,0 +1,217 @@
+import { MediaType, NotificationType, Visibility } from "@prisma/client";
+import type {
+  CommentWithDetails,
+  NotificationWithDetails,
+  PostWithDetails,
+} from "@/types";
+
+const avatarBase = "https://api.dicebear.com/7.x/avataaars/svg?seed=";
+
+export const demoUsers = [
+  {
+    id: "demo-user-alex",
+    clerkId: "demo-clerk-alex",
+    username: "alex_morgan",
+    email: "alex@example.com",
+    name: "Alex Morgan",
+    bio: "Building thoughtful products and documenting the journey.",
+    website: "https://alex.design",
+    location: "Austin, US",
+    avatarUrl: `${avatarBase}alex`,
+    coverUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+    role: "USER",
+    isVerified: true,
+    isPrivate: false,
+    createdAt: new Date("2024-01-14T10:00:00.000Z"),
+    updatedAt: new Date("2024-06-20T10:00:00.000Z"),
+  },
+  {
+    id: "demo-user-priya",
+    clerkId: "demo-clerk-priya",
+    username: "priya_sharma",
+    email: "priya@example.com",
+    name: "Priya Sharma",
+    bio: "Full-stack engineer sharing practical product lessons.",
+    website: "https://priya.dev",
+    location: "Bengaluru, IN",
+    avatarUrl: `${avatarBase}priya`,
+    coverUrl: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
+    role: "USER",
+    isVerified: true,
+    isPrivate: false,
+    createdAt: new Date("2023-12-02T10:00:00.000Z"),
+    updatedAt: new Date("2024-06-22T10:00:00.000Z"),
+  },
+  {
+    id: "demo-user-emma",
+    clerkId: "demo-clerk-emma",
+    username: "emma_okonkwo",
+    email: "emma@example.com",
+    name: "Emma Okonkwo",
+    bio: "Photography, stories, and calm mornings in motion.",
+    website: "https://emma.studio",
+    location: "London, UK",
+    avatarUrl: `${avatarBase}emma`,
+    coverUrl: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&q=80",
+    role: "USER",
+    isVerified: true,
+    isPrivate: false,
+    createdAt: new Date("2024-03-18T10:00:00.000Z"),
+    updatedAt: new Date("2024-06-24T10:00:00.000Z"),
+  },
+] as any[];
+
+export const demoPosts: PostWithDetails[] = [
+  {
+    id: "demo-post-1",
+    authorId: demoUsers[0].id,
+    author: demoUsers[0],
+    content:
+      "Just shipped a polished update for the community feed. The small details make the biggest difference. #buildinpublic #productdesign",
+    visibility: Visibility.PUBLIC,
+    isPinned: true,
+    isDraft: false,
+    location: "Austin, TX",
+    createdAt: new Date("2024-06-25T08:30:00.000Z"),
+    updatedAt: new Date("2024-06-25T08:30:00.000Z"),
+    media: [
+      {
+        id: "demo-media-1",
+        postId: "demo-post-1",
+        url: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1200&q=80",
+        type: MediaType.IMAGE,
+        order: 0,
+        createdAt: new Date("2024-06-25T08:30:00.000Z"),
+      },
+    ],
+    _count: { likes: 1248, comments: 89, bookmarks: 234 },
+    isLiked: false,
+    isBookmarked: false,
+  } as unknown as PostWithDetails,
+  {
+    id: "demo-post-2",
+    authorId: demoUsers[1].id,
+    author: demoUsers[1],
+    content:
+      "Hot take: the best way to learn is to build in public. Share your work early, collect feedback, and keep moving. #coding #learninpublic",
+    visibility: Visibility.PUBLIC,
+    isPinned: false,
+    isDraft: false,
+    location: "Bengaluru, IN",
+    createdAt: new Date("2024-06-24T12:15:00.000Z"),
+    updatedAt: new Date("2024-06-24T12:15:00.000Z"),
+    media: [],
+    _count: { likes: 842, comments: 61, bookmarks: 133 },
+    isLiked: true,
+    isBookmarked: false,
+  } as unknown as PostWithDetails,
+  {
+    id: "demo-post-3",
+    authorId: demoUsers[2].id,
+    author: demoUsers[2],
+    content:
+      "Morning light from the studio. This week is all about capturing honest moments and a slower pace. #photography #stories",
+    visibility: Visibility.FOLLOWERS,
+    isPinned: false,
+    isDraft: false,
+    location: "London, UK",
+    createdAt: new Date("2024-06-23T06:45:00.000Z"),
+    updatedAt: new Date("2024-06-23T06:45:00.000Z"),
+    media: [
+      {
+        id: "demo-media-2",
+        postId: "demo-post-3",
+        url: "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1200&q=80",
+        type: MediaType.IMAGE,
+        order: 0,
+        createdAt: new Date("2024-06-23T06:45:00.000Z"),
+      },
+    ],
+    _count: { likes: 2510, comments: 143, bookmarks: 370 },
+    isLiked: false,
+    isBookmarked: true,
+  } as unknown as PostWithDetails,
+];
+
+export const demoComments: CommentWithDetails[] = [
+  {
+    id: "demo-comment-1",
+    postId: demoPosts[0].id,
+    authorId: demoUsers[1].id,
+    author: demoUsers[1],
+    content: "Love the direction here — the pacing feels much smoother.",
+    createdAt: new Date("2024-06-25T09:00:00.000Z"),
+    updatedAt: new Date("2024-06-25T09:00:00.000Z"),
+    _count: { likes: 18, replies: 2 },
+    isLiked: false,
+  } as unknown as CommentWithDetails,
+  {
+    id: "demo-comment-2",
+    postId: demoPosts[0].id,
+    authorId: demoUsers[2].id,
+    author: demoUsers[2],
+    content: "The screenshot makes it look really polished. Great job.",
+    createdAt: new Date("2024-06-25T09:30:00.000Z"),
+    updatedAt: new Date("2024-06-25T09:30:00.000Z"),
+    _count: { likes: 7, replies: 0 },
+    isLiked: true,
+  } as unknown as CommentWithDetails,
+];
+
+export const demoNotifications: NotificationWithDetails[] = [
+  {
+    id: "demo-notification-1",
+    recipientId: "demo-user-current",
+    triggerId: demoUsers[0].id,
+    trigger: demoUsers[0],
+    postId: demoPosts[0].id,
+    post: demoPosts[0],
+    type: NotificationType.LIKE,
+    message: "Alex liked your post",
+    isRead: false,
+    createdAt: new Date("2024-06-25T10:00:00.000Z"),
+    updatedAt: new Date("2024-06-25T10:00:00.000Z"),
+  } as unknown as NotificationWithDetails,
+  {
+    id: "demo-notification-2",
+    recipientId: "demo-user-current",
+    triggerId: demoUsers[2].id,
+    trigger: demoUsers[2],
+    postId: demoPosts[2].id,
+    post: demoPosts[2],
+    type: NotificationType.COMMENT,
+    message: "Emma commented on your post",
+    isRead: true,
+    createdAt: new Date("2024-06-24T18:50:00.000Z"),
+    updatedAt: new Date("2024-06-24T18:50:00.000Z"),
+  } as unknown as NotificationWithDetails,
+  {
+    id: "demo-notification-3",
+    recipientId: "demo-user-current",
+    triggerId: demoUsers[1].id,
+    trigger: demoUsers[1],
+    postId: null,
+    post: null,
+    type: NotificationType.FOLLOW,
+    message: "Priya started following you",
+    isRead: false,
+    createdAt: new Date("2024-06-24T08:20:00.000Z"),
+    updatedAt: new Date("2024-06-24T08:20:00.000Z"),
+  } as unknown as NotificationWithDetails,
+];
+
+export const demoTrendingHashtags = [
+  { id: "demo-hashtag-1", name: "buildinpublic", _count: { posts: 1240 } },
+  { id: "demo-hashtag-2", name: "design", _count: { posts: 980 } },
+  { id: "demo-hashtag-3", name: "nextjs", _count: { posts: 760 } },
+  { id: "demo-hashtag-4", name: "photography", _count: { posts: 620 } },
+];
+
+export const demoRecommendedUsers = demoUsers.map((user, index) => ({
+  ...user,
+  _count: {
+    recvFollows: [3200, 1800, 2400][index],
+    posts: [48, 61, 37][index],
+  },
+  isFollowing: index === 0,
+})) as any[];

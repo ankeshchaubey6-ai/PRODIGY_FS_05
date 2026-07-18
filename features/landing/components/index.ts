@@ -1,0 +1,9 @@
+export { HeroSection } from "./components/HeroSection";
+export { FeaturesSection } from "./components/FeatureSection";
+export { PopularCreators } from "./components/PopularCreator";
+export { TrendingPreview } from "./components/TrendingPreview";
+export { TestimonialsSection } from "./components/TestimonialSection";
+export { FAQSection } from "./components/FAQSection";
+export { CTASection } from "./components/CTASection";
+export { LandingNav } from "./components/LandingNav";
+export { LandingFooter } from "./components/LandingFooter";

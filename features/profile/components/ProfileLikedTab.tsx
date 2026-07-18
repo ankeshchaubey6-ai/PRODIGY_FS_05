@@ -1,0 +1,1 @@
+export { ProfileLikedTab } from "./ProfileLinkedTab";
